@@ -1,6 +1,8 @@
 """Basic tests."""
 
+import io
 import logging
+import struct
 from pathlib import Path
 
 import pytest
@@ -73,6 +75,20 @@ def test_no_thumbnail_extract(details):
     file_path = RESOURCES_ROOT / "jpg/Canon_40D.jpg"
     with open(file_path, "rb") as fh:
         tags = exifread.process_file(fh=fh, extract_thumbnail=False, details=details)
+    assert "JPEGThumbnail" not in tags
+
+
+def test_empty_thumbnail_offset():
+    def ifd(entries, next_off):
+        data = struct.pack("<H", len(entries))
+        for tag, typ, count, value in entries:
+            data += struct.pack("<HHII", tag, typ, count, value)
+        return data + struct.pack("<I", next_off)
+
+    ifd0 = ifd([(0x0100, 3, 1, 1)], 8 + 18)
+    ifd1 = ifd([(0x0201, 4, 0, 0), (0x0202, 4, 1, 4)], 0)
+    data = b"II*\x00" + struct.pack("<I", 8) + ifd0 + ifd1
+    tags = exifread.process_file(io.BytesIO(data))
     assert "JPEGThumbnail" not in tags
 
 
