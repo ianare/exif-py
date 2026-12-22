@@ -1,6 +1,8 @@
 """Basic tests."""
 
+import io
 import logging
+import struct
 from pathlib import Path
 
 import pytest
@@ -165,3 +167,22 @@ def test_xmp_no_tag():
             builtin_types=True,
         )
     assert len(tags["Image ApplicationNotes"]) == 323
+
+
+def test_png_non_ascii_chunk_type():
+    """A chunk type that is not ASCII must not hide the Exif data after it."""
+
+    def chunk(kind, data):
+        # The CRC is not checked by the reader.
+        return struct.pack(">I", len(data)) + kind + data + b"\x00" * 4
+
+    # Big endian TIFF with a single tag, Orientation = 6
+    exif = b"MM\x00\x2a" + struct.pack(">IHHHIHHI", 8, 1, 0x0112, 3, 1, 6, 0, 0)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"\x80abc", b"data")
+        + chunk(b"eXIf", exif)
+        + chunk(b"IEND", b"")
+    )
+    tags = exifread.process_file(io.BytesIO(png), builtin_types=True)
+    assert tags["Image Orientation"] == "Rotated 90 CW"
