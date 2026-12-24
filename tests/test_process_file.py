@@ -7,8 +7,23 @@ import pytest
 
 import exifread
 from exifread import DEFAULT_STOP_TAG
+from exifread.utils import get_gps_coords
 
 RESOURCES_ROOT = Path(__file__).parent / "resources"
+
+
+def test_get_gps_coords_preserves_tags():
+    path = RESOURCES_ROOT / "jpg/gps/DSCN0010.jpg"
+    with path.open("rb") as fh:
+        tags = exifread.process_file(fh)
+    with path.open("rb") as fh:
+        native = exifread.process_file(fh, builtin_types=True)
+
+    original = tags.copy()
+    coords = get_gps_coords(tags)
+    assert coords is not None
+    assert coords == get_gps_coords(native)
+    assert all(tags[key] is value for key, value in original.items())
 
 
 def test_corrupted_exception():

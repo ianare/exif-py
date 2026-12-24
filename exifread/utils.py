@@ -31,19 +31,23 @@ def get_gps_coords(tags: dict) -> Optional[Tuple[float, float]]:
     if not set(gps.values()) <= tags.keys():
         return None
 
-    # If tags have not been converted to native Python types, do it
-    if not isinstance(tags[gps["lat_coord"]], list):
-        tags[gps["lat_coord"]] = [c.decimal() for c in tags[gps["lat_coord"]].values]
-        tags[gps["lng_coord"]] = [c.decimal() for c in tags[gps["lng_coord"]].values]
-        tags[gps["lat_ref"]] = tags[gps["lat_ref"]].values
-        tags[gps["lng_ref"]] = tags[gps["lng_ref"]].values
+    lat_coord = tags[gps["lat_coord"]]
+    lng_coord = tags[gps["lng_coord"]]
+    lat_ref = tags[gps["lat_ref"]]
+    lng_ref = tags[gps["lng_ref"]]
 
-    lat = _degrees_to_decimal(*tags[gps["lat_coord"]])
-    if tags[gps["lat_ref"]] == "S":
+    if not isinstance(lat_coord, list):
+        lat_coord = [c.decimal() for c in lat_coord.values]
+        lng_coord = [c.decimal() for c in lng_coord.values]
+        lat_ref = lat_ref.values
+        lng_ref = lng_ref.values
+
+    lat = _degrees_to_decimal(*lat_coord)
+    if lat_ref == "S":
         lat *= -1
 
-    lng = _degrees_to_decimal(*tags[gps["lng_coord"]])
-    if tags[gps["lng_ref"]] == "W":
+    lng = _degrees_to_decimal(*lng_coord)
+    if lng_ref == "W":
         lng *= -1
 
     return lat, lng
