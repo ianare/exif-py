@@ -468,7 +468,12 @@ class ExifHeader:
         """
         thumb_offset = self.tags.get("Thumbnail JPEGInterchangeFormat")
         thumb_length = self.tags.get("Thumbnail JPEGInterchangeFormatLength")
-        if thumb_offset and thumb_length:
+        if (
+            thumb_offset
+            and thumb_length
+            and thumb_offset.values
+            and thumb_length.values
+        ):
             self.file_handle.seek(self.offset + thumb_offset.values[0])
             size = thumb_length.values[0]
             self.tags["JPEGThumbnail"] = self.file_handle.read(size)
@@ -477,7 +482,7 @@ class ExifHeader:
         # since it's not allowed in a uncompressed TIFF IFD
         if "JPEGThumbnail" not in self.tags:
             thumb_offset = self.tags.get("MakerNote JPEGThumbnail")
-            if thumb_offset:
+            if thumb_offset and thumb_offset.values:
                 self.file_handle.seek(self.offset + thumb_offset.values[0])
                 self.tags["JPEGThumbnail"] = self.file_handle.read(
                     thumb_offset.field_length
