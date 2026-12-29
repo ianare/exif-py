@@ -1,6 +1,9 @@
 ﻿EXIF.py Change Log
 ##################
 
+UNRELEASED
+    * Do not crash on zero-count thumbnail tags, fixes #269, by Sidiq Osman
+
 3.5.1 — 2025-08-23
     * Don't raise exception from decode_maker_note() if strict==False (#243) by Nathan Olson
 
