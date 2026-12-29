@@ -9,7 +9,7 @@ description = "Library to extract Exif information from digital camera image fil
 readme = "README.rst"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
-requires-python = ">= 3.7"
+requires-python = ">= 3.8"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
