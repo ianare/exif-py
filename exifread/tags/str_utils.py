@@ -18,6 +18,16 @@ def make_string_uc(seq) -> str:
                     return bytes(seq).decode("utf-16").strip(" \x00")
                 except UnicodeDecodeError:
                     pass
+            elif coding == "JIS":
+                # JIS text is ISO-2022-JP, but some software writes Shift_JIS
+                for encoding in ("iso2022_jp_ext", "cp932"):
+                    try:
+                        text = bytes(seq).decode(encoding)
+                    except (TypeError, ValueError):
+                        continue
+                    # an escape that is left over means damaged ISO-2022-JP
+                    if "\x1b" not in text:
+                        return text.strip(" \x00")
     # Preserve the legacy conversion for unmarked and unsupported encodings.
     return make_string(seq)
 

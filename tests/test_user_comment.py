@@ -39,6 +39,14 @@ def test_unicode_user_comment(byte_order, encoding, bom):
     assert str(tags["EXIF UserComment"]) == comment
 
 
+@pytest.mark.parametrize("encoding", ("iso2022_jp", "shift_jis"))
+@pytest.mark.parametrize("comment", ("京都の桜", "Kyoto 2026 カメラ", "plain"))
+def test_jis_user_comment(encoding, comment):
+    payload = b"JIS\x00\x00\x00\x00\x00" + comment.encode(encoding) + b"\x00"
+    tags = exifread.process_file(BytesIO(_tiff_comment(payload, b"II")))
+    assert str(tags["EXIF UserComment"]) == comment
+
+
 @pytest.mark.parametrize(
     "payload,expected",
     (
@@ -47,6 +55,9 @@ def test_unicode_user_comment(byte_order, encoding, bom):
         (b"UNICODE\x00\xff\xfeA", "ÿþA"),
         (b"UNICODE\x00\xff\xfe", ""),
         (b"UNKNOWN!plain", "UNKNOWN!plain"),
+        (b"JIS\x00\x00\x00\x00\x00\x81", "\x81"),
+        (b"JIS\x00\x00\x00\x00\x00\x1b$B5", "$B5"),
+        (b"JIS\x00\x00\x00\x00\x00", ""),
         (b"ASCII\x00\x00\x00  padded comment  \x00", "padded comment"),
         (b"UNICODE\x00\xff\xfe" + "  東京  \x00".encode("utf-16-le"), "東京"),
     ),
