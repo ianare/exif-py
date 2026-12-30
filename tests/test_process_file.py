@@ -219,3 +219,13 @@ def test_zero_count_thumbnail_tag(zero_count_tag):
     tags = exifread.process_file(io.BytesIO(data))
 
     assert "JPEGThumbnail" not in tags
+
+
+def test_png_non_ascii_chunk_type():
+    """A non-ASCII PNG chunk type must not raise UnicodeDecodeError."""
+    data = b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\x00" + b"\x80abc" + b"\x00" * 4
+    assert exifread.process_file(io.BytesIO(data)) == {}
+
+
+
+
