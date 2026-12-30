@@ -226,6 +226,3 @@ def test_png_non_ascii_chunk_type():
     data = b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\x00" + b"\x80abc" + b"\x00" * 4
     assert exifread.process_file(io.BytesIO(data)) == {}
 
-
-
-
