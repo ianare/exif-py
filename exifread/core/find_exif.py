@@ -52,7 +52,8 @@ def find_webp_exif(fh: BinaryIO) -> Tuple[int, bytes]:
                 endian = fh.read(1)
                 return offset, endian
             size = struct.unpack("<L", data[4:8])[0]
-            fh.seek(size, 1)
+            # RIFF chunks are padded to an even size
+            fh.seek(size + (size % 2), 1)
     raise ExifNotFound("Webp file does not have exif data.")
 
 

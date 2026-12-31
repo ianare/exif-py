@@ -219,3 +219,23 @@ def test_zero_count_thumbnail_tag(zero_count_tag):
     tags = exifread.process_file(io.BytesIO(data))
 
     assert "JPEGThumbnail" not in tags
+
+
+def test_webp_exif_after_odd_sized_chunk():
+    """An odd-sized chunk before EXIF has a RIFF pad byte that must be skipped."""
+
+    def chunk(fourcc, payload):
+        out = fourcc + struct.pack("<I", len(payload)) + payload
+        return out + b"\x00" if len(payload) % 2 else out
+
+    tiff = b"II*\x00\x08\x00\x00\x00"
+    tiff += struct.pack("<H", 1)
+    tiff += struct.pack("<HHI", 0x010F, 2, 6) + struct.pack("<I", 26)
+    tiff += struct.pack("<I", 0) + b"Canon\x00"
+    vp8x = b"\x08\x00\x00\x00" + b"\x00" * 6
+    body = b"WEBP" + chunk(b"VP8X", vp8x)
+    body += chunk(b"ICCP", b"abc") + chunk(b"EXIF", b"Exif\x00\x00" + tiff)
+    webp = b"RIFF" + struct.pack("<I", len(body)) + body
+
+    tags = exifread.process_file(io.BytesIO(webp))
+    assert str(tags["Image Make"]) == "Canon"
