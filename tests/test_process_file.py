@@ -95,7 +95,7 @@ def test_no_thumbnail_extract(details):
 
 @pytest.mark.parametrize("strict", (True, False))
 def test_no_exif(strict):
-    file_path = RESOURCES_ROOT / "jpg/xmp/no_exif.jpg"
+    file_path = RESOURCES_ROOT / "jpg/exif-org/olympus-d320l.jpg"
     with open(file_path, "rb") as fh:
         tags = exifread.process_file(fh=fh, details=True, strict=strict)
     assert not tags
@@ -194,6 +194,30 @@ def test_xmp_no_tag():
             builtin_types=True,
         )
     assert len(tags["Image ApplicationNotes"]) == 323
+
+
+@pytest.mark.parametrize("sizes", ((4100,), (65535, 49515), (4,) * 2000))
+def test_exif_after_large_segments(sizes):
+    """Exif data must be found behind other segments of any size, issue #99."""
+    data = (RESOURCES_ROOT / "jpg/Canon_40D.jpg").read_bytes()
+    expected = exifread.process_file(io.BytesIO(data), builtin_types=True)
+
+    # Insert APP15 segments between the first segment (JFIF) and the Exif data
+    jfif_end = 4 + struct.unpack(">H", data[4:6])[0]
+    assert data[jfif_end : jfif_end + 2] == b"\xff\xe1"
+    segments = b"".join(
+        b"\xff\xef" + struct.pack(">H", size) + b"\xff" * (size - 2) for size in sizes
+    )
+    data = data[:jfif_end] + segments + data[jfif_end:]
+
+    assert exifread.process_file(io.BytesIO(data), builtin_types=True) == expected
+
+
+def test_exif_after_xmp():
+    """The Exif data of this Photoshop file comes after 26 KB of XMP data."""
+    with open(RESOURCES_ROOT / "jpg/xmp/no_exif.jpg", "rb") as fh:
+        tags = exifread.process_file(fh=fh, builtin_types=True)
+    assert tags["Image Software"] == "Adobe Photoshop CC (Macintosh)"
 
 
 @pytest.mark.parametrize("zero_count_tag", (0x0201, 0x0202))
