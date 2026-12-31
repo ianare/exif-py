@@ -5097,7 +5097,31 @@ Thumbnail XResolution (Ratio): 72
 Thumbnail YResolution (Ratio): 72
 
 Opening: tests/resources/jpg/xmp/no_exif.jpg
-No EXIF information found
+EXIF ColorSpace (Short): sRGB
+EXIF ExifImageLength (Long): 466
+EXIF ExifImageWidth (Long): 322
+EXIF ExifVersion (Undefined): 0221
+EXIF Padding (Undefined): []
+Image Artist (ASCII): CREDIT
+Image BitsPerSample (Short): [8, 8, 8]
+Image DateTime (ASCII): 2014:09:22 10:56:35
+Image ExifOffset (Long): 2414
+Image ImageDescription (ASCII): Der Goalie bin ig
+Image ImageLength (Short): 5906
+Image ImageWidth (Short): 4134
+Image Orientation (Short): Horizontal (normal)
+Image Padding (Undefined): []
+Image PhotometricInterpretation (Short): 2
+Image ResolutionUnit (Short): Pixels/Inch
+Image SamplesPerPixel (Short): 3
+Image Software (ASCII): Adobe Photoshop CC (Macintosh)
+Image XPAuthor (Byte): CREDIT
+Image XPComment (Byte): [68, 0, 101, 0, 114, 0, 32, 0, 71, 0, 111, 0, 97, 0, 108, 0, 105, 0, 101, 0, ... ]
+Image XPKeywords (Byte): [116, 0, 97, 0, 103, 0, 0, 0]
+Image XPSubject (Byte): [67, 0, 105, 0, 110, 0, 101, 0, 109, 0, 97, 0, 0, 0]
+Image XPTitle (Byte): [68, 0, 101, 0, 114, 0, 32, 0, 71, 0, 111, 0, 97, 0, 108, 0, 105, 0, 101, 0, 32, 0, 98, 0, 105, 0, 110, 0, 32, 0, 105, 0, 103, 0, 0, 0]
+Image XResolution (Ratio): 300
+Image YResolution (Ratio): 300
 
 Opening: tests/resources/jxl/test_0001.jxl
 EXIF DateTimeOriginal (ASCII): 2025:08:15 22:25:54

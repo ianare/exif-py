@@ -39,9 +39,17 @@ def _get_initial_base(fh: BinaryIO, data: bytes, fake_exif: int) -> Tuple[int, i
     return base, fake_exif
 
 
-def _get_base(base: int, data: bytes) -> int:
+def _get_base(fh: BinaryIO, base: int, data: bytes) -> Tuple[int, bytes]:
     # pylint: disable=too-many-statements
+    previous = base
     while True:
+        missing = base + 4000 - len(data)
+        if missing > 0 and data[previous : previous + 1] == b"\xff":
+            # A segment can be up to 64K, so its end may be past what was read.
+            # Only read on after a real marker, not through data that is no JPEG.
+            # Doubling the data avoids copying it again for every small segment.
+            data += fh.read(max(missing, len(data)))
+        previous = base
         logger.debug(" Segment base 0x%X", base)
         if data[base : base + 2] == b"\xff\xe1":
             # APP1
@@ -148,7 +156,7 @@ def _get_base(base: int, data: bytes) -> int:
                 ) from err
             logger.debug("  Increment base by %s", increment)
             base += increment
-    return base
+    return base, data
 
 
 def find_jpeg_exif(fh: BinaryIO, data: bytes, fake_exif: int) -> Tuple[int, bytes, int]:
@@ -160,10 +168,9 @@ def find_jpeg_exif(fh: BinaryIO, data: bytes, fake_exif: int) -> Tuple[int, byte
 
     # Big ugly patch to deal with APP2 (or other) data coming before APP1
     fh.seek(0)
-    # in theory, this could be insufficient since 64K is the maximum size--gd
     data = fh.read(base + 4000)
 
-    base = _get_base(base, data)
+    base, data = _get_base(fh, base, data)
 
     fh.seek(base + 12)
     if ord_(data[2 + base]) == 0xFF and data[6 + base : 10 + base] == b"Exif":
