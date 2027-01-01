@@ -63,7 +63,7 @@ def find_png_exif(fh: BinaryIO, data: bytes) -> Tuple[int, bytes]:
     while True:
         data = fh.read(8)
         chunk = data[4:8]
-        logger.debug("PNG found chunk %s", chunk.decode("ascii"))
+        logger.debug("PNG found chunk %r", chunk)
 
         if chunk in (b"", b"IEND"):
             break
