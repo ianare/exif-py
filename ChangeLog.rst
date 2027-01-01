@@ -3,6 +3,7 @@
 
 UNRELEASED
     * Do not crash on zero-count thumbnail tags, fixes #269, by Sidiq Osman
+    * Do not mix up HEIC files that are read at the same time
 
 3.5.1 — 2025-08-23
     * Don't raise exception from decode_maker_note() if strict==False (#243) by Nathan Olson
