@@ -224,6 +224,7 @@ class HEICExifFinder:
 
     def _parse_meta(self, meta: Box) -> None:
         self.get_full(meta)
+        meta.subs = {}
         while self.file_handle.tell() < meta.after:
             box = self.next_box()
             psub = self.get_parser(box)
