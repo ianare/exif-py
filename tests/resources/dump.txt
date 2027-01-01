@@ -5176,7 +5176,6 @@ EXIF SubIFD0 PlanarConfiguration (Short): 1
 EXIF SubIFD0 SamplesPerPixel (Short): 3
 EXIF SubIFD0 SubfileType (Long): Full-resolution Image
 EXIF SubIFD0 Tag 0xC619 (Short): [1, 1]
-EXIF SubIFD0 Tag 0xC61D (Short): [65535, 65535, 65535]
 EXIF SubIFD0 Tag 0xC61E (Ratio): [1, 1]
 EXIF SubIFD0 Tag 0xC61F (Ratio): [0, 0]
 EXIF SubIFD0 Tag 0xC620 (Ratio): [5392, 3592]
@@ -5191,6 +5190,7 @@ EXIF SubIFD0 TileByteCounts (Long): [171, 171, 171, 171, 171, 171, 171, 171, 171
 EXIF SubIFD0 TileLength (Long): 400
 EXIF SubIFD0 TileOffsets (Long): [207700, 207872, 208044, 208216, 208388, 208560, 208732, 208904, 209076, 209248, 209420, 209592, 209764, 209936, 210108, 210280, 210452, 210624, 210796, 210968, ... ]
 EXIF SubIFD0 TileWidth (Long): 416
+EXIF SubIFD0 WhiteLevel (Short): [65535, 65535, 65535]
 EXIF SubSecTimeDigitized (ASCII): 27
 EXIF SubSecTimeOriginal (ASCII): 27
 EXIF SubjectDistanceRange (Short): 0

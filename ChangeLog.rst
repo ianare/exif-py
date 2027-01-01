@@ -2,6 +2,7 @@
 ##################
 
 UNRELEASED
+    * Recognize the DNG WhiteLevel tag (#130)
     * Do not crash on zero-count thumbnail tags, fixes #269, by Sidiq Osman
 
 3.5.1 — 2025-08-23
