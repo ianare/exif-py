@@ -1,8 +1,6 @@
 """Basic tests."""
 
-import io
 import logging
-import struct
 from pathlib import Path
 
 import pytest
@@ -194,28 +192,3 @@ def test_xmp_no_tag():
             builtin_types=True,
         )
     assert len(tags["Image ApplicationNotes"]) == 323
-
-
-@pytest.mark.parametrize("zero_count_tag", (0x0201, 0x0202))
-def test_zero_count_thumbnail_tag(zero_count_tag):
-    """A thumbnail tag encoded with count=0 must not crash process_file."""
-
-    def ifd(entries, next_offset):
-        data = struct.pack("<H", len(entries))
-        for tag, field_type, count, value in entries:
-            data += struct.pack("<HHII", tag, field_type, count, value)
-        return data + struct.pack("<I", next_offset)
-
-    ifd0 = ifd([(0x0100, 3, 1, 1)], 8 + 18)
-    ifd1 = ifd(
-        [
-            (0x0201, 4, 0 if zero_count_tag == 0x0201 else 1, 0),
-            (0x0202, 4, 0 if zero_count_tag == 0x0202 else 1, 4),
-        ],
-        0,
-    )
-    data = b"II*\x00" + struct.pack("<I", 8) + ifd0 + ifd1
-
-    tags = exifread.process_file(io.BytesIO(data))
-
-    assert "JPEGThumbnail" not in tags

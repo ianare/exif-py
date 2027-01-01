@@ -25,3 +25,14 @@ Sample images are very important, allowing for validating new features and limit
 On every build, the library is run on all images.
 
 The samples are kept in the ``tests/resources`` folder.
+
+Always prefer providing sample images for testing.
+
+Synthetic tests, those that create EXIF data directly, are heavily discouraged.
+
+AI Assistance
+*************
+
+Humans **must** review any AI-generated code.
+
+New features or fixes must add or reuse sample files. No exceptions when AI is used.
