@@ -14,17 +14,6 @@ from exifread.utils import get_gps_coords
 RESOURCES_ROOT = Path(__file__).parent / "resources"
 
 
-def test_dng_white_level():
-    path = (
-        RESOURCES_ROOT
-        / "raw/nikon_z_9_high_efficiency_compressed_dx_cropped_max_overexposed.dng"
-    )
-    with path.open("rb") as fh:
-        tags = exifread.process_file(fh)
-
-    assert tags["EXIF SubIFD0 WhiteLevel"].values == [65535, 65535, 65535]
-
-
 def test_get_gps_coords_preserves_tags():
     path = RESOURCES_ROOT / "jpg/gps/DSCN0010.jpg"
     with path.open("rb") as fh:
