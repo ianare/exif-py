@@ -219,3 +219,68 @@ def test_zero_count_thumbnail_tag(zero_count_tag):
     tags = exifread.process_file(io.BytesIO(data))
 
     assert "JPEGThumbnail" not in tags
+
+
+def _jxl_exif_box(data):
+    """Locate the ordinary-sized Exif box in the original test fixture."""
+    pos = 0
+    while pos < len(data):
+        size, name = struct.unpack_from(">I4s", data, pos)
+        if name == b"Exif":
+            return pos, size
+        pos += size
+    raise AssertionError("Missing Exif box in test fixture")
+
+
+def _replace_jxl_exif_box(data, payload, extended_size=False):
+    """Replace the Exif box without changing the JPEG XL codestream."""
+    pos, size = _jxl_exif_box(data)
+    if extended_size:
+        header = struct.pack(">I4sQ", 1, b"Exif", len(payload) + 16)
+    else:
+        header = struct.pack(">I4s", len(payload) + 8, b"Exif")
+    return data[:pos] + header + payload + data[pos + size :]
+
+
+@pytest.mark.parametrize("prefix", (b"", b"Exif\x00\x00"))
+@pytest.mark.parametrize("extended_size", (False, True))
+def test_jxl_exif_tiff_offset(prefix, extended_size):
+    """The Exif offset is relative to the byte after its four-byte field."""
+    data = (RESOURCES_ROOT / "jxl/test_0001.jxl").read_bytes()
+    pos, size = _jxl_exif_box(data)
+    assert data[pos + 8 : pos + 12] == b"\x00" * 4
+    tiff = data[pos + 12 : pos + size]
+    expected = exifread.process_file(io.BytesIO(data), builtin_types=True)
+    assert expected["EXIF Make"] == "Lab 308"
+    payload = struct.pack(">I", len(prefix)) + prefix + tiff
+    modified = _replace_jxl_exif_box(data, payload, extended_size)
+
+    assert exifread.process_file(io.BytesIO(modified), builtin_types=True) == expected
+
+
+def test_jxl_exif_tiff_offset_outside_box():
+    """An out-of-range offset must not be ignored even if valid TIFF follows."""
+    data = (RESOURCES_ROOT / "jxl/test_0001.jxl").read_bytes()
+    pos, size = _jxl_exif_box(data)
+    payload = struct.pack(">I", size) + data[pos + 12 : pos + size]
+    modified = _replace_jxl_exif_box(data, payload)
+    assert not exifread.process_file(io.BytesIO(modified))
+
+
+@pytest.mark.parametrize("payload", (b"\x00" * 3, b"\x00" * 4 + b"not TIFF"))
+def test_jxl_invalid_exif_tiff_header(payload):
+    data = (RESOURCES_ROOT / "jxl/test_0001.jxl").read_bytes()
+    modified = _replace_jxl_exif_box(data, payload)
+    assert not exifread.process_file(io.BytesIO(modified))
+
+
+def test_jxl_big_endian_exif_tiff_offset():
+    """The TIFF byte order is independent of the big-endian box offset."""
+    data = (RESOURCES_ROOT / "jxl/test_0001.jxl").read_bytes()
+    tiff = b"MM\x00*" + struct.pack(">I", 8)
+    tiff += struct.pack(">HHHIH2xI", 1, 0x0100, 3, 1, 123, 0)
+    prefix = b"Exif\x00\x00"
+    payload = struct.pack(">I", len(prefix)) + prefix + tiff
+    modified = _replace_jxl_exif_box(data, payload)
+    tags = exifread.process_file(io.BytesIO(modified), builtin_types=True)
+    assert tags["Image ImageWidth"] == 123
