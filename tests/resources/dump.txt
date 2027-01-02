@@ -5126,6 +5126,87 @@ GPS Tag 0xD001 (Signed Ratio): 0
 Image ExifOffset (Long): 38
 Image GPSInfo (Long): 220
 
+Opening: tests/resources/jxl/test_0001_extended.jxl
+EXIF DateTimeOriginal (ASCII): 2025:08:15 22:25:54
+EXIF FocalLength (Ratio): 14
+EXIF FocalPlaneResolutionUnit (Short): 3
+EXIF FocalPlaneXResolution (Ratio): 3/2500
+EXIF FocalPlaneYResolution (Ratio): 3/2500
+EXIF Make (ASCII): Lab 308
+EXIF MakerNote (ASCII): {}
+EXIF Model (ASCII): Smart Pilot Cam
+EXIF TimeZoneOffset (Signed Short): 0
+GPS GPSAltitude (Ratio): 2019847/1000
+GPS GPSAltitudeRef (Byte): 0
+GPS GPSImgDirection (Ratio): 124223909/1000000
+GPS GPSImgDirectionRef (ASCII): T
+GPS GPSLatitude (Ratio): [525660803/11930465, 0, 0]
+GPS GPSLatitudeRef (ASCII): N
+GPS GPSLongitude (Ratio): [1447334054/11930465, 0, 0]
+GPS GPSLongitudeRef (ASCII): W
+GPS GPSSpeed (Ratio): 50399963/200000
+GPS GPSSpeedRef (ASCII): K
+GPS GPSTrack (Ratio): 34223909/1000000
+GPS GPSTrackRef (ASCII): T
+GPS Tag 0xD000 (Signed Ratio): 40
+GPS Tag 0xD001 (Signed Ratio): 0
+Image ExifOffset (Long): 38
+Image GPSInfo (Long): 220
+
+Opening: tests/resources/jxl/test_0001_offset.jxl
+EXIF DateTimeOriginal (ASCII): 2025:08:15 22:25:54
+EXIF FocalLength (Ratio): 14
+EXIF FocalPlaneResolutionUnit (Short): 3
+EXIF FocalPlaneXResolution (Ratio): 3/2500
+EXIF FocalPlaneYResolution (Ratio): 3/2500
+EXIF Make (ASCII): Lab 308
+EXIF MakerNote (ASCII): {}
+EXIF Model (ASCII): Smart Pilot Cam
+EXIF TimeZoneOffset (Signed Short): 0
+GPS GPSAltitude (Ratio): 2019847/1000
+GPS GPSAltitudeRef (Byte): 0
+GPS GPSImgDirection (Ratio): 124223909/1000000
+GPS GPSImgDirectionRef (ASCII): T
+GPS GPSLatitude (Ratio): [525660803/11930465, 0, 0]
+GPS GPSLatitudeRef (ASCII): N
+GPS GPSLongitude (Ratio): [1447334054/11930465, 0, 0]
+GPS GPSLongitudeRef (ASCII): W
+GPS GPSSpeed (Ratio): 50399963/200000
+GPS GPSSpeedRef (ASCII): K
+GPS GPSTrack (Ratio): 34223909/1000000
+GPS GPSTrackRef (ASCII): T
+GPS Tag 0xD000 (Signed Ratio): 40
+GPS Tag 0xD001 (Signed Ratio): 0
+Image ExifOffset (Long): 38
+Image GPSInfo (Long): 220
+
+Opening: tests/resources/jxl/test_0001_offset_extended.jxl
+EXIF DateTimeOriginal (ASCII): 2025:08:15 22:25:54
+EXIF FocalLength (Ratio): 14
+EXIF FocalPlaneResolutionUnit (Short): 3
+EXIF FocalPlaneXResolution (Ratio): 3/2500
+EXIF FocalPlaneYResolution (Ratio): 3/2500
+EXIF Make (ASCII): Lab 308
+EXIF MakerNote (ASCII): {}
+EXIF Model (ASCII): Smart Pilot Cam
+EXIF TimeZoneOffset (Signed Short): 0
+GPS GPSAltitude (Ratio): 2019847/1000
+GPS GPSAltitudeRef (Byte): 0
+GPS GPSImgDirection (Ratio): 124223909/1000000
+GPS GPSImgDirectionRef (ASCII): T
+GPS GPSLatitude (Ratio): [525660803/11930465, 0, 0]
+GPS GPSLatitudeRef (ASCII): N
+GPS GPSLongitude (Ratio): [1447334054/11930465, 0, 0]
+GPS GPSLongitudeRef (ASCII): W
+GPS GPSSpeed (Ratio): 50399963/200000
+GPS GPSSpeedRef (ASCII): K
+GPS GPSTrack (Ratio): 34223909/1000000
+GPS GPSTrackRef (ASCII): T
+GPS Tag 0xD000 (Signed Ratio): 40
+GPS Tag 0xD001 (Signed Ratio): 0
+Image ExifOffset (Long): 38
+Image GPSInfo (Long): 220
+
 Opening: tests/resources/raw/nikon_z_9_high_efficiency_compressed_dx_cropped_max_overexposed.dng
 EXIF ApertureValue (Ratio): 526069/1000000
 EXIF BodySerialNumber (ASCII): 3020326
@@ -5176,7 +5257,6 @@ EXIF SubIFD0 PlanarConfiguration (Short): 1
 EXIF SubIFD0 SamplesPerPixel (Short): 3
 EXIF SubIFD0 SubfileType (Long): Full-resolution Image
 EXIF SubIFD0 Tag 0xC619 (Short): [1, 1]
-EXIF SubIFD0 Tag 0xC61D (Short): [65535, 65535, 65535]
 EXIF SubIFD0 Tag 0xC61E (Ratio): [1, 1]
 EXIF SubIFD0 Tag 0xC61F (Ratio): [0, 0]
 EXIF SubIFD0 Tag 0xC620 (Ratio): [5392, 3592]
@@ -5191,6 +5271,7 @@ EXIF SubIFD0 TileByteCounts (Long): [171, 171, 171, 171, 171, 171, 171, 171, 171
 EXIF SubIFD0 TileLength (Long): 400
 EXIF SubIFD0 TileOffsets (Long): [207700, 207872, 208044, 208216, 208388, 208560, 208732, 208904, 209076, 209248, 209420, 209592, 209764, 209936, 210108, 210280, 210452, 210624, 210796, 210968, ... ]
 EXIF SubIFD0 TileWidth (Long): 416
+EXIF SubIFD0 WhiteLevel (Short): [65535, 65535, 65535]
 EXIF SubSecTimeDigitized (ASCII): 27
 EXIF SubSecTimeOriginal (ASCII): 27
 EXIF SubjectDistanceRange (Short): 0

@@ -436,6 +436,7 @@ EXIF_TAGS: IfdTagDict = {
     0xA500: ("Gamma", None),
     0xC4A5: ("PrintIM", None),
     0xC61A: ("BlackLevel", None),
+    0xC61D: ("WhiteLevel", None),
     0xEA1C: ("Padding", None),
     0xEA1D: ("OffsetSchema", None),
     0xFDE8: ("OwnerName", None),
