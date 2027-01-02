@@ -192,3 +192,17 @@ def test_xmp_no_tag():
             builtin_types=True,
         )
     assert len(tags["Image ApplicationNotes"]) == 323
+
+
+@pytest.mark.parametrize(
+    "filename",
+    ("test_0001_offset.jxl", "test_0001_extended.jxl", "test_0001_offset_extended.jxl"),
+)
+def test_jxl_exif_box_layout(filename):
+    """Read the same real sample with alternate JPEG XL box layouts."""
+    with (RESOURCES_ROOT / "jxl/test_0001.jxl").open("rb") as fh:
+        expected = exifread.process_file(fh, builtin_types=True)
+    assert expected["EXIF Make"] == "Lab 308"
+
+    with (RESOURCES_ROOT / "jxl" / filename).open("rb") as fh:
+        assert exifread.process_file(fh, builtin_types=True) == expected
